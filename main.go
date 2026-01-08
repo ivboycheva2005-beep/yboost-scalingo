@@ -21,7 +21,12 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err := tmpl.Execute(w, nil); err != nil {
+	value := os.Getenv("NouvelleVariable")
+    if value == "" {
+	    value = "(NouvelleVariable is not set)"
+    }
+
+	if err := tmpl.Execute(w, value); err != nil {
 		log.Println("Template execute error:", err)
 	}
 }
