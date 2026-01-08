@@ -1,7 +1,17 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bienvenue</title>
+  </head>
   <body>
-    <h1>Hello World</h1>
-    <p>Env variable: {{.}}</p>
+    <h1>Bienvenue </h1>
+    <p>Application de gestion de notes </p>
+    <form method="POST" action="/">
+      <label>Votre nom (optionnel) :</label><br />
+      <input type="text" name="name" placeholder="Ivana" />
+      <br /><br />
+      <button type="submit">➡️ Accéder à l'application</button>
+    </form>
   </body>
 </html>
