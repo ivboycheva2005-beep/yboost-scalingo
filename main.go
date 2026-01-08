@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
     "html/template"
 	"log"
 	"net/http"
@@ -37,10 +36,6 @@ func main() {
 	if port == "" {
 		port = "3000" 
 	}
-
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Hello World")
-	})
 
 	log.Println("Server started on port", port)
 	log.Fatal(http.ListenAndServe(":"+port, nil))
