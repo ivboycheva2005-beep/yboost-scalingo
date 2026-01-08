@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
     "html/template"
 	"log"
 	"net/http"
@@ -27,18 +28,19 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	// Routes
 	http.HandleFunc("/", homeHandler)
 
-	// Static files
 	http.Handle("/static/", http.StripPrefix("/static/",
 		http.FileServer(http.Dir("static"))))
 
-	// PORT for Scalingo
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "3000" // local
+		port = "3000" 
 	}
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintln(w, "Hello World")
+	})
 
 	log.Println("Server started on port", port)
 	log.Fatal(http.ListenAndServe(":"+port, nil))
