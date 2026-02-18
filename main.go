@@ -7,6 +7,8 @@ import (
     "log"
     "database/sql"
     _ "github.com/go-sql-driver/mysql"
+    "net/url"
+
 )
 
 type Note struct {
@@ -35,12 +37,15 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-    dbURL := os.Getenv("SCALINGO_MYSQL_URL")
+    raw := os.Getenv("DATABASE_URL")
+    u, _ := url.Parse(raw)
 
-    db, err := sql.Open("mysql", dbURL)
-    if err != nil {
-        log.Fatal(err)
-    }
+    user := u.User.Username()
+    pass, _ := u.User.Password()
+
+    dsn := user + ":" + pass + "@tcp(" + u.Host + ")/" + u.Path[1:] + "?parseTime=true"
+    db, err := sql.Open("mysql", dsn)
+
 
     query := `
     CREATE TABLE IF NOT EXISTS notes (
