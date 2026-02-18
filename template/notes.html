@@ -12,6 +12,10 @@
         <hr>
         {{range .}}
             <p>{{.Title}}</p>
+            <form method="POST" action="/delete">
+                <input type="hidden" name="id" value="{{.ID}}">
+                <button type="submit">Delete</button>
+            </form>
         {{end}}
         <p><a href="/">Back</a></p>
     </body>

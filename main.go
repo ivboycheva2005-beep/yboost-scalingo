@@ -94,6 +94,19 @@ func main() {
         notesTmpl.Execute(w, notes)
     })
 
+    http.HandleFunc("/delete", func(w http.ResponseWriter, r *http.Request) {
+        if r.Method != http.MethodPost {
+            http.Error(w, "Method not allowed", 405)
+            return
+        }
+
+        r.ParseForm()
+        id := r.FormValue("id")
+
+        db.Exec("DELETE FROM notes WHERE id = ?", id)
+
+        http.Redirect(w, r, "/notes", http.StatusSeeOther)
+    })
 
 	http.Handle("/static/", http.StripPrefix("/static/",
 		http.FileServer(http.Dir("static"))))
