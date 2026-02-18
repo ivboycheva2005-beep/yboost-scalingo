@@ -35,7 +35,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-    dbURL := os.Getenv("DATABASE_URL")
+    dbURL := os.Getenv("SCALINGO_MYSQL_URL")
 
     db, err := sql.Open("mysql", dbURL)
     if err != nil {
